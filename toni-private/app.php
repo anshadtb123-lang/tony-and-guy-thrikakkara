@@ -8,7 +8,7 @@ set_exception_handler(function(Throwable $e){http_response_code(500); echo 'The 
 require_once __DIR__.'/host.php';
 require_once __DIR__.'/marketing.php';
 define('HOSTED', getenv('SALON_HOSTED') === '1');
-define('BASE', HOSTED ? '/tony-and-guy-thrikkakara/' : '/tony-and-guy/');
+define('BASE', HOSTED ? '/toni-and-guy-thrikkakara/' : '/toni-and-guy/');
 if (HOSTED) {
     $db = hostedDb();
 } else {
