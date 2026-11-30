@@ -13,7 +13,7 @@
             php_server
         }
         redir /tony-and-guy-thrikkakara/admin /tony-and-guy-thrikkakara/admin/ 308
-        handle_path /tony-and-guy-thrikkakara/* {
+        handle_path /toni-and-guy-thrikkakara/* {
             @hidden path /.*
             respond @hidden 404
             php_server
