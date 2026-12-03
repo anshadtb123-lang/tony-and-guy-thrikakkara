@@ -33,22 +33,24 @@
       load('https://connect.facebook.net/en_US/fbevents.js');
     }
     document.addEventListener('click', event => {
-      if (!event.target.closest('a[href^="tel:"]')) return;
-      if (ads && label) gtag('event','conversion',{send_to:ads+'/'+label});
-      if (ga) gtag('event','booking_click',{send_to:ga});
-      if (pixel) fbq('track','Contact');
+      const link = event.target.closest('a[href^="tel:"], a[href^="https://wa.me/"]');
+      if (!link) return;
+      const isWhatsapp = link.href.startsWith('https://wa.me/');
+      if (ads && label) gtag('event', 'conversion', { send_to: ads + '/' + label });
+      if (ga) gtag('event', isWhatsapp ? 'whatsapp_click' : 'booking_click', { send_to: ga });
+      if (pixel) fbq('track', 'Contact');
     });
   }
   let choice;
-  try {choice = localStorage.getItem(key);} catch {}
+  try { choice = localStorage.getItem(key); } catch { }
   if (choice === 'allow') enable();
   if (!choice) panel.hidden = false;
   preference.hidden = false;
-  preference.onclick = () => {panel.hidden = false; panel.querySelector('button').focus();};
+  preference.onclick = () => { panel.hidden = false; panel.querySelector('button').focus(); };
   for (const button of panel.querySelectorAll('button')) {
     button.onclick = () => {
       const answer = button.value;
-      try {localStorage.setItem(key, answer);} catch {}
+      try { localStorage.setItem(key, answer); } catch { }
       panel.hidden = true;
       if (answer === 'allow') enable();
       else if (enabled) location.reload();
