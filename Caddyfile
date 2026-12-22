@@ -1,0 +1,32 @@
+{
+    frankenphp
+    auto_https off
+    admin off
+}
+(salon) {
+    @hidden path /.*
+    respond @hidden 404
+    @static path /assets/*.webp /assets/*.css /assets/*.js
+    header @static Cache-Control "public, max-age=86400, s-maxage=604800"
+    php_server
+}
+:{$PORT:80} {
+    root * /app/web/public
+    encode gzip
+    route {
+        @home path /toni-and-guy-thrikkakara /toni-and-guy-thrikkakara/ /tony-and-guy-thrikkakara /tony-and-guy-thrikkakara/
+        handle @home {
+            rewrite * /index.php
+            php_server
+        }
+        @admin path /toni-and-guy-thrikkakara/admin /tony-and-guy-thrikkakara/admin
+        redir @admin {path}/ 308
+        handle_path /toni-and-guy-thrikkakara/* {
+            import salon
+        }
+        handle_path /tony-and-guy-thrikkakara/* {
+            import salon
+        }
+        respond 404
+    }
+}
